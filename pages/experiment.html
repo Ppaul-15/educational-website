@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Experiment | ColorFusion</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/experiment.css">
+</head>
+
+<body>
+<section class="experiment-container">
+    <h1>Arduino Digital Color Mixing Experiment</h1>
+
+    <h2>AIM</h2>
+    <p>
+        To understand digital color mixing using an RGB LED and Arduino board.
+    </p>
+
+    <h2>Materials Required</h2>
+    <section class="experiment-gallery">
+        <h2>Experiment Setup and Components</h2>
+
+        <div class="gallery-container">
+            <div class="gallery-card">
+                <img src="https://raw.githubusercontent.com/Ppaul-15/breadboard/main/breadboard1.jpg" alt="Breadboard setup">
+                <p>Breadboard Setup</p>
+            </div>
+
+            <div class="gallery-card">
+                <img src="https://raw.githubusercontent.com/Ppaul-15/leds/main/led.jpg" alt="RGB LED connection">
+                <p>RGB LED Connection</p>
+            </div>
+
+            <div class="gallery-card">
+                <img src="https://raw.githubusercontent.com/Ppaul-15/experiment/main/colorfusion1.jpeg" alt="Color mixing output">
+                <p>Color Mixing Output</p>
+            </div>
+
+            <div class="gallery-card">
+                <img src="https://raw.githubusercontent.com/Ppaul-15/co/main/co.jpg" alt="Arduino circuit">
+                <p>Arduino Circuit</p>
+            </div>
+        </div>
+    </section>
+
+    <ul>
+        <li>Color changing RGB LED</li>
+        <li>Arduino board</li>
+        <li>Arduino USB cable</li>
+        <li>Laptop with Arduino IDE</li>
+        <li>Breadboard</li>
+        <li>Connecting wires</li>
+    </ul>
+
+    <h2>Procedure</h2>
+    <ol>
+        <li>Set up the Arduino board with the RGB LED on the breadboard.</li>
+        <li>Download and install Arduino IDE.</li>
+        <li>Open Arduino IDE and click <strong>File &gt; New Sketch</strong>.</li>
+        <li>Write the program in C/C++.</li>
+        <li>Connect Arduino using the USB cable.</li>
+        <li>Click <strong>Verify/Compile</strong>.</li>
+        <li>Click <strong>Upload</strong>.</li>
+        <li>The LED will produce the required colours.</li>
+    </ol>
+
+    <hr>
+
+    <h2>Program 1: Strobe Effect (VIBGYOR Loop)</h2>
+
+<pre><code>// Strobe Effect Program
+#define RED_PIN 9
+#define GREEN_PIN 10
+#define BLUE_PIN 11
+
+void setup() {
+  pinMode(RED_PIN, OUTPUT);
+  pinMode(GREEN_PIN, OUTPUT);
+  pinMode(BLUE_PIN, OUTPUT);
+}
+
+void loop() {
+  int colors[][3] = {
+    {148, 0, 211},
+    {75, 0, 130},
+    {0, 0, 255},
+    {0, 255, 0},
+    {255, 255, 0},
+    {255, 127, 0},
+    {255, 0, 0}
+  };
+
+  int numColors = 7;
+
+  for (int i = 0; i < numColors; i++) {
+    for (int j = 0; j < 3; j++) {
+      analogWrite(RED_PIN, colors[i][0]);
+      analogWrite(GREEN_PIN, colors[i][1]);
+      analogWrite(BLUE_PIN, colors[i][2]);
+      delay(100);
+
+      analogWrite(RED_PIN, 0);
+      analogWrite(GREEN_PIN, 0);
+      analogWrite(BLUE_PIN, 0);
+      delay(100);
+    }
+  }
+}
+</code></pre>
+
+    <hr>
+
+    <h2>Program 2: Color Select Program</h2>
+
+<pre><code>// Color Select Program
+#define RED_PIN 9
+#define GREEN_PIN 10
+#define BLUE_PIN 11
+
+#define COLOR_RED 1
+#define COLOR_GREEN 2
+#define COLOR_BLUE 3
+
+int selectedColor = COLOR_RED;
+
+void setup() {
+  pinMode(RED_PIN, OUTPUT);
+  pinMode(GREEN_PIN, OUTPUT);
+  pinMode(BLUE_PIN, OUTPUT);
+}
+
+void loop() {
+  if (selectedColor == COLOR_RED) {
+    analogWrite(RED_PIN, 255);
+    analogWrite(GREEN_PIN, 0);
+    analogWrite(BLUE_PIN, 0);
+  } else if (selectedColor == COLOR_GREEN) {
+    analogWrite(RED_PIN, 0);
+    analogWrite(GREEN_PIN, 255);
+    analogWrite(BLUE_PIN, 0);
+  } else if (selectedColor == COLOR_BLUE) {
+    analogWrite(RED_PIN, 0);
+    analogWrite(GREEN_PIN, 0);
+    analogWrite(BLUE_PIN, 255);
+  }
+
+  delay(1000);
+}
+</code></pre>
+
+    <hr>
+
+    <h2>Program 3: CMY Loop</h2>
+
+<pre><code>// CMY Loop Program
+#define RED_PIN 9
+#define GREEN_PIN 10
+#define BLUE_PIN 11
+
+void setup() {
+  pinMode(RED_PIN, OUTPUT);
+  pinMode(GREEN_PIN, OUTPUT);
+  pinMode(BLUE_PIN, OUTPUT);
+}
+
+void loop() {
+  analogWrite(RED_PIN, 0);
+  analogWrite(GREEN_PIN, 255);
+  analogWrite(BLUE_PIN, 255);
+  delay(500);
+
+  analogWrite(RED_PIN, 255);
+  analogWrite(GREEN_PIN, 0);
+  analogWrite(BLUE_PIN, 255);
+  delay(500);
+
+  analogWrite(RED_PIN, 255);
+  analogWrite(GREEN_PIN, 255);
+  analogWrite(BLUE_PIN, 0);
+  delay(500);
+}
+</code></pre>
+
+    <hr>
+
+    <h2>Learning Outcome</h2>
+    <ul>
+        <li>Understand additive color mixing (RGB).</li>
+        <li>Understand subtractive color mixing (CMY).</li>
+        <li>Learn basic Arduino programming.</li>
+        <li>Understand how digital displays create colours.</li>
+    </ul>
+</section>
+
+</body>
+</html>

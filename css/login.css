@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ===== BODY ===== */
+body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    background: radial-gradient(circle at top,
+        #0a2540,
+        #081b29,
+        #020b13);
+}
+
+/* ===== METALLIC BLUE BUBBLE BACKGROUND ===== */
+.bubble-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+/* ===== BUBBLES ===== */
+.bubble-bg span {
+    position: absolute;
+    bottom: -120px;
+    border-radius: 50%;
+    opacity: 0.85;
+    filter: blur(0.5px);
+    animation: rise 8s linear infinite;
+}
+
+/* Different sizes, speeds, positions, colors */
+.bubble-bg span:nth-child(1) {
+    left: 5%; width: 20px; height: 20px;
+    background: radial-gradient(circle, #00f2ff, #005eff);
+    animation-duration: 6s;
+}
+.bubble-bg span:nth-child(2) {
+    left: 12%; width: 35px; height: 35px;
+    background: radial-gradient(circle, #00ffd5, #008cff);
+    animation-duration: 8s;
+}
+.bubble-bg span:nth-child(3) {
+    left: 20%; width: 18px; height: 18px;
+    background: radial-gradient(circle, #ff9aff, #6a5cff);
+    animation-duration: 5s;
+}
+.bubble-bg span:nth-child(4) {
+    left: 30%; width: 45px; height: 45px;
+    background: radial-gradient(circle, #00ffea, #0077ff);
+    animation-duration: 9s;
+}
+.bubble-bg span:nth-child(5) {
+    left: 38%; width: 25px; height: 25px;
+    background: radial-gradient(circle, #7cffcb, #00aaff);
+    animation-duration: 6s;
+}
+.bubble-bg span:nth-child(6) {
+    left: 46%; width: 15px; height: 15px;
+    background: radial-gradient(circle, #ffd6ff, #6f86ff);
+    animation-duration: 4s;
+}
+.bubble-bg span:nth-child(7) {
+    left: 55%; width: 40px; height: 40px;
+    background: radial-gradient(circle, #00e1ff, #0047ff);
+    animation-duration: 8s;
+}
+.bubble-bg span:nth-child(8) {
+    left: 63%; width: 22px; height: 22px;
+    background: radial-gradient(circle, #baffff, #3a7cff);
+    animation-duration: 5s;
+}
+.bubble-bg span:nth-child(9) {
+    left: 72%; width: 55px; height: 55px;
+    background: radial-gradient(circle, #7cfaff, #004cff);
+    animation-duration: 10s;
+}
+.bubble-bg span:nth-child(10) {
+    left: 80%; width: 30px; height: 30px;
+    background: radial-gradient(circle, #ffbdf7, #4b5cff);
+    animation-duration: 6s;
+}
+.bubble-bg span:nth-child(11) {
+    left: 88%; width: 18px; height: 18px;
+    background: radial-gradient(circle, #00ffe1, #0072ff);
+    animation-duration: 4s;
+}
+.bubble-bg span:nth-child(12) {
+    left: 95%; width: 42px; height: 42px;
+    background: radial-gradient(circle, #a0f6ff, #0059ff);
+    animation-duration: 9s;
+}
+
+/* ===== FAST RISING ANIMATION ===== */
+@keyframes rise {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(-120vh) translateX(40px);
+        opacity: 0;
+    }
+}
+
+/* ===== LOGIN BOX ===== */
+.login-box {
+    width: 340px;
+    padding: 35px;
+    text-align: center;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.45);
+    z-index: 2;
+}
+
+.login-box img {
+    width: 110px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.7));
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 11px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: linear-gradient(90deg, #00eaff, #0077ff);
+    color: #001a2e;
+}
+
+button:hover {
+    opacity: 0.9;
+}

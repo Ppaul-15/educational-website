@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+    <div class="bubble-bg">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="login-box">
+        <img src="assets/logo.jpeg" alt="Color Fusion logo">
+        <h2>User Login</h2>
+
+        <input id="name" placeholder="Full Name">
+        <input id="age" type="number" placeholder="Age">
+        <input id="designation" placeholder="School / College / Designation">
+        <input id="location" placeholder="City / State">
+        <input id="email" placeholder="Email">
+
+        <button id="login-button" type="button">Continue</button>
+        <p id="status-msg" style="text-align: center; margin-top: 10px; color: #666;"></p>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script>
+        const loginButton = document.getElementById("login-button");
+        loginButton.addEventListener("click", () => login(loginButton));
+
+        async function login(button) {
+            const statusMsg = document.getElementById("status-msg");
+            const name = document.getElementById("name").value.trim();
+            const age = document.getElementById("age").value;
+            const designation = document.getElementById("designation").value.trim();
+            const location = document.getElementById("location").value.trim();
+            const email = document.getElementById("email").value.trim();
+
+            if (!name || !age || !designation || !location || !email) {
+                statusMsg.textContent = "All fields are required.";
+                statusMsg.style.color = "#e74c3c";
+                return;
+            }
+
+            if (!email.includes("@")) {
+                statusMsg.textContent = "Please enter a valid email.";
+                statusMsg.style.color = "#e74c3c";
+                return;
+            }
+
+            const data = {
+                name,
+                age: parseInt(age, 10),
+                designation,
+                location,
+                email
+            };
+
+            try {
+                button.disabled = true;
+                statusMsg.textContent = "Processing...";
+                statusMsg.style.color = "#3498db";
+
+                const response = await fetch(`${API_URL}/login`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    statusMsg.textContent = result.message;
+                    statusMsg.style.color = "#27ae60";
+
+                    localStorage.setItem("userName", data.name);
+                    localStorage.setItem("userEmail", data.email);
+                    localStorage.setItem("userId", result.user_id);
+
+                    setTimeout(() => {
+                        window.location.href = "hub.html";
+                    }, 1000);
+                } else {
+                    statusMsg.textContent = result.detail || "Login failed.";
+                    statusMsg.style.color = "#e74c3c";
+                    button.disabled = false;
+                }
+            } catch (err) {
+                console.error("Error:", err);
+                statusMsg.textContent = `Backend connection failed. Check if API is running at ${API_URL}`;
+                statusMsg.style.color = "#e74c3c";
+                button.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Color Mixing Game | ColorSense</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/mix-game.css">
+</head>
+<body>
+    <div class="mix-container">
+        <h1>Color Mixing Game</h1>
+        <p class="subtitle">
+            Select two colors and see what new color they create
+        </p>
+
+        <div class="palette">
+            <div class="color-tile" style="background:red" data-r="255" data-g="0" data-b="0"></div>
+            <div class="color-tile" style="background:blue" data-r="0" data-g="0" data-b="255"></div>
+            <div class="color-tile" style="background:green" data-r="0" data-g="255" data-b="0"></div>
+            <div class="color-tile" style="background:yellow" data-r="255" data-g="255" data-b="0"></div>
+            <div class="color-tile" style="background:cyan" data-r="0" data-g="255" data-b="255"></div>
+            <div class="color-tile" style="background:magenta" data-r="255" data-g="0" data-b="255"></div>
+        </div>
+
+        <button onclick="mixColors()">Mix Selected Colors</button>
+
+        <div class="result-section">
+            <h3>Result Color</h3>
+            <div class="result-box" id="resultBox"></div>
+            <p id="resultText"></p>
+        </div>
+
+        <a href="../hub.html" class="back-btn">Back to Home</a>
+    </div>
+
+    <div class="bubble-container">
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+    </div>
+
+    <script src="../js/mixGame.js"></script>
+</body>
+</html>

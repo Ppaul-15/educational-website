@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colour Fusion - Theory</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/theory.css">
+</head>
+<body>
+<section class="theory-hero">
+    <h1>Colour Fusion</h1>
+    <h2>Dr Spandana Baggam, Priyanka Paul, G Sai Srinivas</h2>
+</section>
+
+<section class="content">
+    <h2>1. Introduction</h2>
+
+    <p>
+        Color mixing occurs in two different systems:
+        <b>Additive (RGB - Light)</b> and
+        <b>Subtractive (CMY - Pigments and Printing)</b>.
+    </p>
+
+    <h3>What is Colour?</h3>
+    <p>
+        Colour is the visual perception of a property derived from the spectrum of light by human eyes.
+        The science of colour study is called <strong>Colorimetry</strong> or <strong>Chromatics</strong>.
+    </p>
+
+    <h3>Some Facts About Colours</h3>
+    <ul>
+        <li>Colour is associated with objects and depends on absorption, reflection or emission of light.</li>
+        <li>Humans can see wavelengths between <strong>400nm - 700nm</strong>.</li>
+        <li>Different wavelengths create different colours.</li>
+        <li>Spectral colours are pure wavelengths.</li>
+        <li>Non-spectral colours are mixtures such as magenta and pink.</li>
+        <li>Contrast helps differentiate objects from background.</li>
+    </ul>
+
+    <h2>2. Additive Colour Mixing (RGB Model)</h2>
+
+    <div class="formula-box">
+        Primary Colours:<br>
+        Red: (1,0,0)<br>
+        Green: (0,1,0)<br>
+        Blue: (0,0,1)
+    </div>
+
+    <p>
+        Secondary Colours:<br>
+        Yellow = Red + Green<br>
+        Cyan = Green + Blue<br>
+        Magenta = Red + Blue
+    </p>
+
+    <table>
+        <tr><th>Color</th><th>R</th><th>G</th><th>B</th></tr>
+        <tr><td>White</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td>Yellow</td><td>1</td><td>1</td><td>0</td></tr>
+        <tr><td>Cyan</td><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>Magenta</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>Orange</td><td>1</td><td>0.5</td><td>0</td></tr>
+    </table>
+
+    <h2>3. Subtractive Colour Mixing (CMY Model)</h2>
+
+    <div class="formula-box">
+        C = 1 - R<br>
+        M = 1 - G<br>
+        Y = 1 - B
+    </div>
+
+    <p>
+        CMY is used in printers and paint mixing.
+        Mixing all produces near black in printing, which is why CMYK is commonly used.
+    </p>
+
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <h2>4. Pigment Colour Mixing</h2>
+    <div class="formula-box">
+        <p><b>Weighted Average Formula (RGB - Light)</b></p>
+        <p>
+        \[
+        \lambda_{mix} = \frac{I_R \times \lambda_R + I_G \times \lambda_G + I_B \times \lambda_B}{I_R + I_G + I_B}
+        \]
+        </p>
+
+        <p><b>Weighted Average for Paints (CMY - Pigments)</b></p>
+        <p>
+        \[
+        \lambda_{mix} = \frac{C \times \lambda_C + M \times \lambda_M + Y \times \lambda_Y}{C + M + Y}
+        \]
+        </p>
+    </div>
+
+    <h2>5. Visible Spectrum</h2>
+
+    <div class="spectrum-bar"></div>
+
+    <ul>
+        <li>Violet: 380-450 nm</li>
+        <li>Blue: 450-495 nm</li>
+        <li>Green: 495-570 nm</li>
+        <li>Yellow: 570-590 nm</li>
+        <li>Orange: 590-620 nm</li>
+        <li>Red: 620-750 nm</li>
+    </ul>
+
+    <h2>6. Weighted Wavelength Approximation</h2>
+
+    <div class="formula-box">
+        lambda_mix = (IR * lambda_R + IG * lambda_G + IB * lambda_B) / (IR + IG + IB)
+    </div>
+
+    <p>
+        This is an approximation for educational understanding.
+        Real color perception depends on spectral distribution.
+    </p>
+
+    <section class="arduino-section">
+        <h1>Arduino Color Mixer</h1>
+
+        <h2>What is Arduino?</h2>
+        <p>
+            <strong>Arduino</strong> is a small programmable electronic board that works like a mini computer.
+            It can control lights, motors, sensors, and many other electronic components.
+            We write simple code on a computer and upload it to the Arduino board.
+            After that, it follows our instructions automatically.
+        </p>
+
+        <h2>How Does the Arduino Color Mixer Work?</h2>
+        <p>In this project, we use:</p>
+
+        <ul>
+            <li>An RGB LED with red, green and blue light in one bulb</li>
+            <li>Three potentiometers</li>
+            <li>An Arduino board</li>
+        </ul>
+
+        <p>Each knob controls one color:</p>
+
+        <ul>
+            <li>Red knob -> Controls red brightness</li>
+            <li>Green knob -> Controls green brightness</li>
+            <li>Blue knob -> Controls blue brightness</li>
+        </ul>
+
+        <p>
+            When we turn the knobs, Arduino reads the values and changes the brightness
+            of each color. The RGB LED then mixes the colors to produce new colors.
+            This is called <strong>Additive Color Mixing (RGB Model)</strong>.
+        </p>
+
+        <h2>How Does Arduino Control Brightness?</h2>
+        <p>
+            Arduino uses a technique called <strong>PWM (Pulse Width Modulation)</strong>.
+            It turns the LED on and off very fast.
+        </p>
+
+        <ul>
+            <li>If the LED stays on longer -> The light looks brighter.</li>
+            <li>If it stays on for a shorter time -> The light looks dimmer.</li>
+        </ul>
+
+        <p>
+            Our eyes cannot see the fast blinking, so the light appears smooth and steady.
+        </p>
+
+        <h2>What Do Students Learn?</h2>
+
+        <ul>
+            <li>How light colors mix using red, green and blue</li>
+            <li>Basics of electronics</li>
+            <li>Simple programming concepts</li>
+            <li>How human eyes see color</li>
+        </ul>
+
+        <p>
+            This project connects science, technology, and creativity in one fun experiment.
+        </p>
+    </section>
+
+    <h2>Arduino Code Example</h2>
+
+    <div class="code-box">
+<pre><code>#define RED_PIN 9
+#define GREEN_PIN 10
+#define BLUE_PIN 11
+
+void setup() {
+  pinMode(RED_PIN, OUTPUT);
+  pinMode(GREEN_PIN, OUTPUT);
+  pinMode(BLUE_PIN, OUTPUT);
+}
+
+void loop() {
+  int redValue = analogRead(A0);
+  int greenValue = analogRead(A1);
+  int blueValue = analogRead(A2);
+
+  redValue = redValue / 4;
+  greenValue = greenValue / 4;
+  blueValue = blueValue / 4;
+
+  analogWrite(RED_PIN, redValue);
+  analogWrite(GREEN_PIN, greenValue);
+  analogWrite(BLUE_PIN, blueValue);
+}
+</code></pre>
+    </div>
+</section>
+</body>
+</html>

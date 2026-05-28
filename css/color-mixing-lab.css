@@ -1,0 +1,117 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0a1f2c, #123a52, #1f5f7a);
+    color: white;
+    margin: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 3rem;
+}
+
+.intro {
+    text-align: center;
+    opacity: 0.8;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(16px);
+    border-radius: 22px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.sliders label {
+    display: block;
+    margin-top: 15px;
+}
+
+input[type="range"] {
+    width: 100%;
+}
+
+.formula {
+    margin-top: 20px;
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.math {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.result-box {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.color-box {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.3);
+}
+/* ========== Bubbles ========== */
+.bubble-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* so you can click sliders */
+    overflow: hidden;
+    z-index: 0;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -120px; /* start below screen */
+    width: 90px;    /* medium size */
+    height: 90px;   /* medium size */
+    background-color: rgba(255, 100, 200, 0.6);
+    border-radius: 50%;
+    animation: rise 10s infinite ease-in;
+    opacity: 0.8;
+}
+
+/* Make bubbles different sizes/colors/speed */
+.bubble:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-duration: 8s; background: rgba(255,0,150,0.5);}
+.bubble:nth-child(2) { width: 100px; height: 100px; left: 30%; animation-duration: 12s; background: rgba(0,255,200,0.5);}
+.bubble:nth-child(3) { width: 90px; height: 90px; left: 50%; animation-duration: 10s; background: rgba(255,255,0,0.5);}
+.bubble:nth-child(4) { width: 95px; height: 95px; left: 70%; animation-duration: 11s; background: rgba(0,150,255,0.5);}
+.bubble:nth-child(5) { width: 85px; height: 85px; left: 20%; animation-duration: 9s; background: rgba(255,50,50,0.5);}
+.bubble:nth-child(6) { width: 100px; height: 100px; left: 80%; animation-duration: 13s; background: rgba(200,0,255,0.5);}
+.bubble:nth-child(7) { width: 90px; height: 90px; left: 60%; animation-duration: 10s; background: rgba(0,255,100,0.5);}
+.bubble:nth-child(8) { width: 100px; height: 100px; left: 30%; animation-duration: 12s; background: rgba(0,255,200,0.5);}
+.bubble:nth-child(9) { width: 90px; height: 90px; left: 60%; animation-duration: 10s; background: rgba(0,255,100,0.5);}
+@keyframes rise {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) scale(1.2);
+        opacity: 0;
+    }
+}

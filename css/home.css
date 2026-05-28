@@ -1,0 +1,158 @@
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+    text-align: center;
+    padding: 80px 20px 50px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(
+        90deg,
+        #ff9a9e,
+        #fad0c4,
+        #fbc2eb,
+        #a18cd1
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 20px auto 0;
+    font-size: 1.1rem;
+    color: #e0e0e0;
+}
+
+/* =========================
+   MODULE GRID
+========================= */
+.modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    padding: 60px 40px;
+}
+
+/* =========================
+   BASE CARD (GLASS)
+========================= */
+.card {
+    position: relative;
+    padding: 30px;
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.35),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.35s ease;
+}
+
+/* TEXT */
+.card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #eaeaea;
+}
+
+/* =========================
+   HOVER POP
+========================= */
+.card:hover {
+    transform: translateY(-12px) scale(1.04);
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.55),
+        0 0 25px rgba(255, 255, 255, 0.18);
+}
+
+/* =========================
+   COLOR GLOW OVERLAY
+========================= */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    border-radius: 22px;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+/* =========================
+   CARD COLOR THEMES
+========================= */
+
+/* Vision Test – Purple/Pink */
+.card.vision::before {
+    background: linear-gradient(
+        135deg,
+        rgba(186, 85, 255, 0.35),
+        rgba(255, 85, 186, 0.35)
+    );
+}
+
+/* Color Mixing – Cyan/Green */
+.card.mixing::before {
+    background: linear-gradient(
+        135deg,
+        rgba(0, 255, 200, 0.35),
+        rgba(0, 180, 255, 0.35)
+    );
+}
+
+/* Spectrum – Rainbow */
+.card.spectrum::before {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 0, 150, 0.35),
+        rgba(0, 200, 255, 0.35),
+        rgba(0, 255, 150, 0.35)
+    );
+}
+
+/* Game – Orange/Yellow */
+.card.game::before {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 180, 0, 0.35),
+        rgba(255, 80, 0, 0.35)
+    );
+}
+/* Pigment – Colorful Pink/Blue Glow */
+.card.pigment::before {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 100, 200, 0.35),
+        rgba(100, 200, 255, 0.35)
+    );
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    color: #bbbbbb;
+}

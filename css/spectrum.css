@@ -1,0 +1,78 @@
+.spectrum-container {
+    max-width: 800px;
+    margin: auto;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.spectrum-container h1 {
+    font-size: 2.7rem;
+    background: linear-gradient(90deg, violet, indigo, blue, green, yellow, orange, red);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    margin: 15px 0 40px;
+    color: #dddddd;
+}
+
+/* Spectrum Bar */
+.spectrum-bar {
+    position: relative;
+    height: 60px;
+    border-radius: 30px;
+    background: linear-gradient(
+        to right,
+        violet,
+        indigo,
+        blue,
+        green,
+        yellow,
+        orange,
+        red
+    );
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    margin-bottom: 40px;
+}
+
+/* Pointer */
+.pointer {
+    position: absolute;
+    top: -10px;
+    width: 4px;
+    height: 80px;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0 0 15px white;
+    transition: left 0.2s ease;
+}
+
+/* Slider */
+.slider-section label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+input[type="range"] {
+    width: 100%;
+}
+
+/* Info Box */
+.info-box {
+    margin-top: 40px;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+}
+
+.info-box h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.info-box p {
+    color: #eeeeee;
+    line-height: 1.6;
+}

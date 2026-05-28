@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Color Vision Test | ColorSense</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/vision-test.css">
+</head>
+<body>
+    <div class="test-container">
+        <h1>Color Vision Test</h1>
+        <p class="subtitle">
+            Identify the number you see in each image
+        </p>
+
+        <div class="plate-box">
+            <img id="plateImage" src="../assets/ishihara/plate1.png" alt="Ishihara Plate">
+        </div>
+
+        <input
+            type="text"
+            id="userAnswer"
+            placeholder="Enter number"
+            autocomplete="off"
+        >
+
+        <button onclick="submitAnswer()">Submit</button>
+
+        <p class="progress" id="progressText">
+            Question 1 of 10
+        </p>
+    </div>
+
+    <div class="bubble-container">
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+    </div>
+
+    <script src="../js/visionTest.js"></script>
+</body>
+</html>

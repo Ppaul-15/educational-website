@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Color Mixing Lab | ColorSense</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/lab.css">
+</head>
+<body>
+    <div class="lab-container">
+        <h1>Color Mixing Lab</h1>
+        <p class="subtitle">
+            Mix light digitally using RGB values and understand how colors are formed.
+        </p>
+
+        <div class="color-box" id="colorBox"></div>
+
+        <div class="sliders">
+            <div class="slider-group">
+                <label>Red: <span id="rVal">0</span></label>
+                <input type="range" min="0" max="255" value="0" id="red">
+            </div>
+
+            <div class="slider-group">
+                <label>Green: <span id="gVal">0</span></label>
+                <input type="range" min="0" max="255" value="0" id="green">
+            </div>
+
+            <div class="slider-group">
+                <label>Blue: <span id="bVal">0</span></label>
+                <input type="range" min="0" max="255" value="0" id="blue">
+            </div>
+        </div>
+
+        <div class="info">
+            <p><strong>RGB Value:</strong> <span id="rgbText">rgb(0,0,0)</span></p>
+            <p><strong>Approx Wavelength:</strong> <span id="waveText">-</span></p>
+        </div>
+
+        <a href="../hub.html" class="back-btn">Back to Home</a>
+    </div>
+
+    <div class="bubble-container">
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+    </div>
+
+    <script src="../js/colorMix.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pigment Color Mixing | ColorFusion</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../css/color-mixing-lab.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>Pigment Color Mixing</h1>
+        <p class="intro">
+            Learn how pigments mix using real formulas - just like painters and scientists.
+        </p>
+
+        <section class="card">
+            <h2>RGB Light Mixing (Weighted Average)</h2>
+            <p class="explain">
+                Human eyes see green more strongly than red, and blue the least.
+            </p>
+
+            <div class="sliders">
+                <label>Red (R): <span id="rVal">120</span></label>
+                <input type="range" min="0" max="255" value="120" id="r">
+
+                <label>Green (G): <span id="gVal">120</span></label>
+                <input type="range" min="0" max="255" value="120" id="g">
+
+                <label>Blue (B): <span id="bVal">120</span></label>
+                <input type="range" min="0" max="255" value="120" id="b">
+            </div>
+
+            <div class="formula">
+                <b>Formula:</b><br>
+                Y = 0.299 x R + 0.587 x G + 0.114 x B
+            </div>
+
+            <div id="rgbMath" class="math"></div>
+
+            <div class="result-box">
+                <div id="rgbColor" class="color-box"></div>
+                <p>Final Light Intensity (Grayscale)</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>CMY Paint Mixing (Pigments)</h2>
+            <p class="explain">
+                Pigments subtract light. More pigment = darker color.
+            </p>
+
+            <div class="sliders">
+                <label>Cyan (C): <span id="cVal">50</span>%</label>
+                <input type="range" min="0" max="100" value="50" id="c">
+
+                <label>Magenta (M): <span id="mVal">50</span>%</label>
+                <input type="range" min="0" max="100" value="50" id="m">
+
+                <label>Yellow (Y): <span id="yVal">50</span>%</label>
+                <input type="range" min="0" max="100" value="50" id="y">
+            </div>
+
+            <div class="formula">
+                <b>Formula:</b><br>
+                Mix = (w1 x C + w2 x M + w3 x Y) / (w1 + w2 + w3)
+            </div>
+
+            <div id="cmyMath" class="math"></div>
+
+            <div class="result-box">
+                <div id="cmyColor" class="color-box"></div>
+                <p>Final Paint Color</p>
+            </div>
+        </section>
+    </div>
+
+    <div class="bubble-container">
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+    </div>
+
+    <script src="../js/color-mixing-lab.js"></script>
+</body>
+</html>

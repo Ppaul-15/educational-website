@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Light Spectrum | ColorSense</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/spectrum.css">
+</head>
+<body>
+    <div class="spectrum-container">
+        <h1>Visible Light Spectrum</h1>
+        <p class="subtitle">
+            Explore how wavelength determines the colors we see.
+        </p>
+
+        <div class="spectrum-bar">
+            <div class="pointer" id="pointer"></div>
+        </div>
+
+        <div class="slider-section">
+            <label>
+                Wavelength: <span id="waveValue">550</span> nm
+            </label>
+            <input type="range" min="380" max="750" value="550" id="waveSlider">
+        </div>
+
+        <div class="info-box">
+            <h2 id="colorName">Green</h2>
+            <p id="colorDesc">
+                Green light lies in the middle of the visible spectrum and is most sensitive to the human eye.
+            </p>
+            <p><strong>Energy:</strong> <span id="energyValue">-</span></p>
+        </div>
+
+        <a href="../hub.html" class="back-btn">Back to Home</a>
+    </div>
+
+    <div class="bubble-container">
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+    </div>
+
+    <script src="../js/spectrum.js"></script>
+</body>
+</html>

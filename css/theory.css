@@ -1,0 +1,86 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0f2027;
+    color: white;
+    padding: 40px;
+}
+
+.theory-hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.content {
+    max-width: 900px;
+    margin: auto;
+}
+
+h2 {
+    margin-top: 40px;
+    color: #00f5d4;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table, th, td {
+    border: 1px solid white;
+    padding: 10px;
+}
+
+.formula-box {
+    background: rgba(0,255,255,0.1);
+    padding: 15px;
+    border-left: 4px solid #00f5d4;
+    margin: 20px 0;
+}
+
+.spectrum-bar {
+    height: 40px;
+    background: linear-gradient(
+        to right,
+        violet,
+        blue,
+        green,
+        yellow,
+        orange,
+        red
+    );
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.code-box {
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    overflow-x: auto;
+    box-shadow: 0 0 20px rgba(0, 255, 200, 0.3);
+}
+
+.code-box pre {
+    color: #00ffcc;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+}
+.content h1 {
+    color: #00e6c3;
+    margin-top: 40px;
+}
+
+.content h2 {
+    color: #00bfa6;
+    margin-top: 30px;
+}
+
+.content h3 {
+    color: #00ffd5;
+}
+
+.content ul {
+    margin-left: 20px;
+    line-height: 1.8;
+}
